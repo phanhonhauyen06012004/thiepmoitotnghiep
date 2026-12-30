@@ -40,6 +40,10 @@
 @font-face{font-family:'PN';font-weight:400;src:url(../assets/5c73582fda.woff2) format('woff2')}
 @font-face{font-family:'IS';font-weight:400;src:url(../assets/9a5bb851f6.woff2) format('woff2')}
 @font-face{font-family:'BV';font-weight:500;src:url(../assets/f574a3f02f.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'GV';src:url(../assets/e6965328de.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'GV';src:url(../assets/d5404d35df.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'PI';src:url(../assets/f114e1ac7d.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'PI';src:url(../assets/02f8339704.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 *{box-sizing:border-box}
 html,body{height:100%;background-color:#5E0812;overscroll-behavior:none}
 body{margin:0;overflow:hidden;color-scheme:dark;color:#fff;background:#5E0812 url(../assets/56b6252865.jpg) center/cover;font:500 16px 'BV',sans-serif}
@@ -53,8 +57,8 @@ img{display:block}
 #title{left:0;top:var(--T);width:1080px;margin:0;font-weight:400;text-align:center;text-shadow:0 6px 18px rgba(30,0,6,.75)}
 #title span{display:block;font:236px/250px 'PN',cursive;white-space:nowrap}
 #title b{display:block;margin-top:-6px;font:400 142px/150px 'IS',serif;letter-spacing:6px}
-#hint{left:0;top:calc(var(--E) + 660px);width:1080px;text-align:center;font-size:40px;line-height:54px;text-shadow:0 3px 10px rgba(30,0,6,.8)}
-#hint b{display:block;font:400 76px/88px 'SS',cursive;white-space:nowrap}
+#hint{left:0;top:calc(var(--E) + 626px);width:1080px;text-align:center;font-size:40px;line-height:54px;text-shadow:0 3px 10px rgba(30,0,6,.8)}
+#hint b{display:block;font:400 100px/104px 'GV',cursive;white-space:nowrap}#hint span{display:block;margin-top:4px;font:italic 46px/60px 'PI',serif;white-space:nowrap}
 #back,#pocket,#inner,#flap{left:90px;top:var(--E);width:900px;height:590px}
 #back,#pocket{transition:transform 1.1s cubic-bezier(.55,0,.3,1)}
 #back{border-radius:8px;box-shadow:0 26px 50px rgba(20,0,4,.65)}
@@ -88,7 +92,7 @@ img{display:block}
 #contact{display:flex;justify-content:center;gap:48px;font-size:40px;line-height:56px;white-space:nowrap}
 #contact a,#contact p{display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none}
 #contact svg{width:58px;height:58px}
-#to{left:90px;top:calc(var(--E) + 478px);width:900px;text-align:center;font:78px/96px 'SS',cursive;white-space:nowrap;color:#7A0B19;pointer-events:none;transition:transform 1.1s cubic-bezier(.55,0,.3,1)}
+#to{left:90px;top:calc(var(--E) + 478px);width:900px;text-align:center;font:86px/96px 'GV',cursive;white-space:nowrap;color:#7A0B19;pointer-events:none;transition:transform 1.1s cubic-bezier(.55,0,.3,1)}
 .s3 #to{transform:translateY(2400px)}
 #go{height:104px;padding:0 48px;border:0;border-radius:52px;background:#fff;color:#8E1022;font:700 40px 'BV',sans-serif;cursor:pointer;display:flex;align-items:center;gap:18px;-webkit-tap-highlight-color:transparent}
 #go{position:relative}
@@ -167,7 +171,7 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 <img id="fig" src="../assets/9c401aae78.webp" alt="Hình vẽ tân cử nhân nhìn từ phía sau dưới ánh đèn sân khấu">
 <div id="info">
 <p id="name">NHÃ UYÊN</p>
-<p id="guest">Trân trọng kính mời<span id="who">Bạn thân mến</span></p>
+<p id="guest"><em id="kinh" style="font-style:normal">Trân trọng kính mời</em><span id="who">Bạn thân mến</span></p>
 <div id="box">
 <div id="when"><p>Thứ Bảy<b>20.03.2027</b></p><p>Vào lúc<b>7.00</b></p></div>
 <p id="where"><u>Trường Đại học Công nghệ TP.HCM</u>Khu Công nghệ cao XLHN, Tăng Nhơn Phú (Khu E – Đào tạo nhân lực chất lượng cao)</p>
@@ -193,7 +197,7 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 <div id="left" role="timer" aria-label="Đếm ngược tới ngày lễ"></div>
 <button id="backbtn" type="button">Quay lại thiệp</button>
 </section>
-<p id="hint" class="cover"><b id="hi">Bạn có một lá thư chưa mở</b>Chạm con dấu, nhớ bật tiếng nha</p>
+<p id="hint" class="cover"><b id="hi">Bạn có một lá thư chưa mở</b><span id="hs">Chạm con dấu, nhớ bật tiếng nha</span></p>
 <p id="count" class="ctl" aria-live="polite"></p>
 <button id="skip" class="ctl" type="button">Xem thiệp luôn</button>
 </main>
@@ -204,9 +208,11 @@ const groups={
 '':{to:'Gửi bạn',hi:'Bạn có một lá thư chưa mở',who:'Bạn thân mến',thanks:'Sự hiện diện của bạn là niềm vinh hạnh của mình!',cap:'Hẹn gặp bạn ngày 20.03 nha',go:'Đôi lời gửi bạn',
 a:'Mỗi người đi cùng mình một đoạn, nhờ vậy mình mới tới được ngày hôm nay. Cảm ơn bạn đã là một trong số đó.',
 b:'Đến chung vui với mình nhé, có bạn thì tấm ảnh hôm đó mới đủ người!',sign:'Thương mến,',until:'Mình gặp nhau sau'},
-'gia-dinh':{to:'Gửi cả nhà',hi:'Con có thư gửi cả nhà nè',who:'Cả nhà thương yêu',thanks:'Có cả nhà ở đó là con vui nhất!',cap:'Hẹn cả nhà ngày 20.03 nha',go:'Con gửi cả nhà',
+'gia-dinh':{to:'Gửi cả nhà',hi:'Con có thư gửi cả nhà nè',hs:'Cả nhà chạm con dấu, bật tiếng nha',kinh:'Con kính mời',
+caps:['Cuối cùng con cũng tốt nghiệp rồi','Chiếc mũ này con đợi lâu lắm','Con cười vì hết deadline rồi'],
+say:['Cả nhà vuốt nhẹ để xem ảnh con nha','Còn nữa, cả nhà xem tiếp nè','Sắp tới thiệp của con rồi','Lật tấm cuối là tới thiệp của con nè'],who:'Cả nhà thương yêu',thanks:'Có cả nhà ở đó là con vui nhất!',cap:'Con hẹn cả nhà ngày 20.03 nha',go:'Con gửi cả nhà',
 a:'Con đi được tới hôm nay là nhờ có cả nhà ở phía sau, lo cho con từ những điều nhỏ nhất mà chưa bao giờ kể công.',
-b:'Tấm bằng này ghi tên con, nhưng có công của cả nhà trong đó. Hôm ấy mình chụp chung một tấm thật đẹp nha!',sign:'Con thương cả nhà,',until:'Cả nhà mình gặp nhau sau'},
+b:'Tấm bằng này ghi tên con, nhưng có công của cả nhà trong đó. Hôm ấy cả nhà chụp với con một tấm thật đẹp nha!',sign:'Con thương cả nhà,',until:'Con gặp cả nhà sau'},
 'ban-than':{to:'Gửi bạn thân',hi:'Mở lẹ đi, có bất ngờ đó',who:'Bạn thân yêu dấu',thanks:'Thiếu bạn là ngày vui của mình thiếu một nửa!',cap:'Hẹn gặp bạn ngày 20.03 nha',go:'Nói nhỏ bạn nghe',
 a:'Cảm ơn bạn đã nghe mình than đủ thứ chuyện trên đời mà tới giờ vẫn chưa nghỉ chơi với mình.',
 b:'Hôm đó nhớ mặc đẹp và sạc đầy pin nha, vì mình sẽ kéo bạn đi chụp tới khi hết pin mới thôi!',sign:'Thương nhiều,',until:'Tụi mình gặp nhau sau'},
@@ -220,10 +226,11 @@ const $=id=>document.getElementById(id);
 const shrink=(e,max,size)=>{e.style.fontSize=size+'px';const r=document.createRange();r.selectNodeContents(e);const k=e.closest('#stage').getBoundingClientRect().width/1080||1,w=r.getBoundingClientRect().width/k;if(w>max)e.style.fontSize=size*max/w+'px'};
 const greet=()=>{
 const key=(location.hash.slice(1)||document.documentElement.dataset.group||'').toLowerCase(),p=Object.hasOwn(guests,key)?guests[key]:null,gk=p?p[2]:key,g=groups[Object.hasOwn(groups,gk)?gk:''];
-$('to').textContent=p?p[0]:g.to;$('who').textContent=p?p[1]:g.who;$('thanks').textContent=g.thanks;$('hi').textContent=g.hi;$('got').textContent=$('lh').textContent=g.go;
+$('to').textContent=p?p[0]:g.to;$('who').textContent=p?p[1]:g.who;$('thanks').textContent=g.thanks;$('hi').textContent=g.hi;$('hs').textContent=g.hs||'Chạm con dấu, nhớ bật tiếng nha';$('kinh').textContent=g.kinh||'Trân trọng kính mời';
+lines=g.say||lines0;say();photos.forEach((p,i)=>{deck.children[i].querySelector('.cap').textContent=g.caps&&g.caps[i]||p.cap});$('got').textContent=$('lh').textContent=g.go;
 $('la').textContent=g.a;$('lb').textContent=g.b;$('ls').textContent=g.sign;$('until').textContent=g.until;
-deck.lastElementChild.querySelector('.cap').textContent=g.cap;
-const m=$('more'),st=$('stage');m.style.setProperty('--MS',Math.min(1,(st.offsetHeight-70)/m.offsetHeight));shrink($('to'),640,78);shrink($('who'),820,106);
+deck.lastElementChild.querySelector('.cap').textContent=g.cap;document.querySelectorAll('.cap').forEach(e=>{e.style.fontSize='';const c=document.createElement('canvas').getContext('2d');c.font="62px SS";const t=c.measureText(e.textContent).width;if(t>650)e.style.fontSize=62*650/t+'px'});
+const m=$('more'),st=$('stage');m.style.setProperty('--MS',Math.min(1,(st.offsetHeight-70)/m.offsetHeight));shrink($('to'),640,86);shrink($('hi'),980,100);shrink($('hs'),980,46);shrink($('who'),820,106);
 };
 addEventListener('hashchange',greet);addEventListener('resize',()=>setTimeout(greet));
 // Countdown to 7:00 on 20.03.2027, Vietnam time
@@ -257,7 +264,8 @@ const photos=[
 const deck=document.getElementById('deck'),count=document.getElementById('count'),tilt=[-3,4,-5,3,-2];
 deck.innerHTML=photos.map((p,i)=>`<span class="pol" style="z-index:${photos.length-i};--r:${tilt[i%5]}deg">${p.src?`<img src="${p.src}" alt="">`:`<span class="ph" style="display:block;--c:${p.c}"><i>Ảnh ${i+1} của bạn</i></span>`}<span class="cap">${p.cap}</span></span>`).join('');
 let at0=0;
-const say=()=>{const n=photos.length,l=n-1-at0;count.innerHTML=(l===0?'Lật tấm cuối là tới thiệp nè':at0===0?'Vuốt nhẹ để lật ảnh nha':l===1?'Sắp tới thiệp rồi':'Còn nữa, lật tiếp nè')+'<span id="dots" aria-hidden="true">'+photos.map((p,i)=>`<i class="${i===at0?'on':''}"></i>`).join('')+'</span>'};say();greet();document.fonts.ready.then(greet);
+let lines=['Vuốt nhẹ để lật ảnh nha','Còn nữa, lật tiếp nè','Sắp tới thiệp rồi','Lật tấm cuối là tới thiệp nè'];const lines0=lines;
+const say=()=>{const n=photos.length,l=n-1-at0;count.innerHTML=lines[l===0?3:at0===0?0:l===1?2:1]+'<span id="dots" aria-hidden="true">'+photos.map((p,i)=>`<i class="${i===at0?'on':''}"></i>`).join('')+'</span>'};say();greet();document.fonts.ready.then(greet);
 const stage=document.getElementById('stage'),info=document.getElementById('info');
 // Fill the screen on a phone; on a wide screen show a phone-shaped card in the middle
 const fit=()=>{
