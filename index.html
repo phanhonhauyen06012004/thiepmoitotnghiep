@@ -45,12 +45,12 @@
 @font-face{font-family:'PI';src:url(assets/f114e1ac7d.woff2) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:'PI';src:url(assets/02f8339704.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 *{box-sizing:border-box}
-html,body{height:100%;background-color:#5E0812;overscroll-behavior:none}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background-color:#5E0812;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%}html,body,#stage,#card{overflow:hidden!important;overflow:clip!important}
 body{margin:0;overflow:hidden;color-scheme:dark;color:#fff;background:#5E0812 url(assets/56b6252865.jpg) center/cover;font:500 16px 'BV',sans-serif}
 p{margin:0}
 /* The stage is always 1080 units wide; the script sets --H (its height) to match the screen */
-#stage{--H:1920px;--E:810px;position:absolute;left:50%;top:50%;width:1080px;height:var(--H);transform-origin:0 0;overflow:hidden}
+#stage{--H:1920px;--E:810px;position:absolute;left:0;top:0;width:1080px;height:var(--H);transform-origin:0 0;overflow:hidden}
 #stage>*{position:absolute}
 img{display:block}
 .bg{position:absolute;left:0;top:0;width:1080px;height:var(--H);object-fit:cover}
@@ -120,33 +120,36 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 #left span{font-size:36px;line-height:46px}
 #left.done{display:block;font:78px/110px 'SS',cursive}
 #paper>p{margin:22px 0 0;text-align:left;font-size:44px;line-height:66px;text-wrap:pretty;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-#paper>#sign{font:58px/70px 'SS',cursive;color:#A81226;margin-top:26px}
+#paper>#sign{font:58px/70px 'SS',cursive;color:#A81226;margin-top:0}
 #sign b{display:block;font:400 92px/104px 'SS',cursive}
 #stamp{position:absolute;right:70px;bottom:424px;width:196px;height:196px;transform:rotate(-12deg)}
 #paper>#until{margin-top:34px;text-align:center;font-size:38px;line-height:50px;color:#8A5058}
 #backbtn{height:112px;padding:0 40px;border:0;background:none;color:#8E1022;font:500 38px 'BV',sans-serif;text-decoration:underline;text-underline-offset:10px;cursor:pointer}
 /* The letter opens, writes itself, then gets its seal */
-.s5 #more{animation:unfold 1.05s cubic-bezier(.2,.85,.3,1) .3s backwards}
-@keyframes unfold{0%{opacity:0;transform:translateY(-38%) scale(var(--MS,1)) perspective(1700px) rotateX(-82deg) scaleY(.35)}35%{opacity:1}72%{transform:translateY(-50%) scale(var(--MS,1)) perspective(1700px) rotateX(9deg)}100%{transform:translateY(-50%) scale(var(--MS,1)) perspective(1700px)}}
-#paper>#la,#paper>#lb{opacity:1;transform:none;transition:none}
-.s5 #la span,.s5 #lb span{animation:ink .6s ease-out calc(1.15s + var(--i)*52ms) backwards}
-@keyframes ink{from{opacity:0}}
-#lh,#ls,#sign b{position:relative}#ls{display:block}
-#lh::after,#ls::after,#sign b::after{content:"";position:absolute;inset:-14px -20px;background:#FFFBF8;transform:scaleX(0);transform-origin:100% 0}
-#ls::after{inset:-4px -20px -16px}#sign b::after{inset:-22px -20px -14px}#ls{z-index:1}
+.s5 #more{animation:unfold .9s cubic-bezier(.2,.85,.3,1) .3s backwards}
+@keyframes unfold{from{opacity:0;transform:translateY(-38%) scale(var(--MS,1)) scaleY(.3)}30%{opacity:1}}
+#words{position:relative}#words p{margin:22px 0 0;text-align:left;font-size:44px;line-height:66px;text-wrap:pretty}#words #ls{margin-top:26px;font:58px/70px 'SS',cursive;color:#A81226}
+#words::after{content:"";position:absolute;inset:-6px -24px -14px;background:linear-gradient(rgba(255,251,248,0),#FFFBF8 90px);transform:scaleY(0);transform-origin:0 100%}
+.s5 #words::after{animation:wipe 3.2s linear 1.1s backwards}
+@keyframes wipe{from{transform:scaleY(1.18)}}
+#lh,#sign b{position:relative}#lh{z-index:1}
+#lh::after,#sign b::after{content:"";position:absolute;inset:-14px -20px;background:#FFFBF8;transform:scaleX(0);transform-origin:100% 0}
+#sign b::after{inset:-6px -20px -14px}
 .s5 #lh::after{animation:write 1s ease-out .75s backwards}
 #paper>#sign{opacity:1;transform:none;transition:none}
-.s5 #ls::after{animation:write .6s ease-out var(--d1) backwards}
-.s5 #sign b::after{animation:write 1.1s cubic-bezier(.4,0,.5,1) var(--d2) backwards}
+.s5 #sign b::after{animation:write 1.1s cubic-bezier(.4,0,.5,1) 4.2s backwards}
 @keyframes write{from{transform:none}}
-.s5 #stamp{animation:stamp .5s cubic-bezier(.5,0,.9,.5) var(--d3) backwards}
+.s5 #stamp{animation:stamp .5s cubic-bezier(.5,0,.9,.5) 5.3s backwards}
 @keyframes stamp{from{opacity:0;transform:rotate(14deg) scale(3)}55%{opacity:1}}
-.s5 #paper{animation:thud .35s ease-out calc(var(--d3) + .48s)}
+.s5 #paper{animation:thud .35s ease-out calc(5.3s + .48s)}
 @keyframes thud{0%,100%{translate:0 0}25%{translate:0 9px}60%{translate:0 -4px}}
 #paper>#until{opacity:1;transform:none;transition:none}
-.s5 #until,.s5 #left{animation:rise .7s ease-out calc(var(--d3) + .7s) backwards}
+.s5 #until,.s5 #left{animation:rise .7s ease-out calc(5.3s + .7s) backwards}
 .again #more,.again #more *,.again #more *::after{animation:none!important}
 .s5.again #more{animation:rise .5s ease-out .2s backwards!important}
+.s4 #more{visibility:visible;opacity:.001;transform:translateY(-50%) scale(var(--MS,1));pointer-events:none;transition:none;will-change:transform,opacity}
+.s4.s5 #more{opacity:1;pointer-events:auto}.s4.again:not(.s5) #more{transition:opacity .35s}
+.s4 #card{will-change:transform}
 /* Photos */
 #deck{left:140px;top:var(--DT);width:800px;height:1010px;padding:0;border:0;background:none;color:#7A0B19;visibility:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;transform:translateY(calc(var(--E) + 20px - var(--DT))) scale(.55);transition:transform 1s cubic-bezier(.4,0,.3,1)}
 .s1 #deck{visibility:visible}
@@ -230,9 +233,9 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 <section id="more" aria-label="Lời cảm ơn" inert>
 <div id="paper">
 <h2 id="lh"></h2>
-<p id="la"></p>
-<p id="lb"></p>
-<p id="sign"><span id="ls"></span><b>Nhã Uyên</b></p>
+<div id="words"><p id="la"></p>
+<p id="lb"></p><p id="ls"></p></div>
+<p id="sign"><b>Nhã Uyên</b></p>
 <img id="stamp" src="assets/f7341bb1a1.webp" alt="">
 <p id="until">Mình gặp nhau sau</p>
 <div id="left" role="timer" aria-label="Đếm ngược tới ngày lễ"></div>
@@ -273,10 +276,7 @@ const greet=()=>{
 const key=(location.hash.slice(1)||document.documentElement.dataset.group||'').toLowerCase(),p=Object.hasOwn(guests,key)?guests[key]:null,gk=p?p[2]:key,g=groups[Object.hasOwn(groups,gk)?gk:''];
 $('to').textContent=p?p[0]:g.to;$('who').textContent=p?p[1]:g.who;$('thanks').textContent=g.thanks;$('hi').textContent=g.hi;$('hs').textContent=g.hs||'Chạm con dấu, nhớ bật tiếng nha';$('kinh').textContent=g.kinh||'Trân trọng kính mời';
 lines=g.say||lines0;say();photos.forEach((p,i)=>{deck.children[i].querySelector('.cap').textContent=g.caps&&g.caps[i]||p.cap});$('got').textContent=$('lh').textContent=g.go;
-if($('la').dataset.t!==g.a){ // keep the words when the screen only changes size
-let i=0;for(const [id,t] of [['la',g.a],['lb',g.b]]){const e=$(id);e.dataset.t=t;e.replaceChildren(...t.match(/\S+(?: \S+){0,2}/g).flatMap(w=>{const x=document.createElement('span');x.textContent=w;x.style.setProperty('--i',i);i+=w.split(' ').length;return[x,' ']}));i+=6}
-const d=1.3+i*.052;for(const [k,v] of [['--d1',d],['--d2',d+.45],['--d3',d+1.6]])$('more').style.setProperty(k,v.toFixed(2)+'s');
-}$('ls').textContent=g.sign;$('until').textContent=g.until;
+$('la').textContent=g.a;$('lb').textContent=g.b;$('ls').textContent=g.sign;$('until').textContent=g.until;
 deck.lastElementChild.querySelector('.cap').textContent=g.cap;document.querySelectorAll('.cap').forEach(e=>{e.style.fontSize='';const c=document.createElement('canvas').getContext('2d');c.font="62px SS";const t=c.measureText(e.textContent).width;if(t>650)e.style.fontSize=62*650/t+'px'});
 const m=$('more'),st=$('stage');m.style.setProperty('--MS',Math.min(1,(st.offsetHeight-70)/m.offsetHeight));shrink($('to'),640,86);shrink($('hi'),980,100);shrink($('hs'),980,46);shrink($('who'),820,106);
 };
@@ -327,7 +327,7 @@ const S=Math.min(1,.84+.16*(H-1380)/220);info.style.transform=`scale(${S})`;
 const name=H-info.offsetHeight*S-(36+x*64)+90*S,top=330+x*110;
 const tall=Math.min(1240,(name-top)/.66);
 set('--FH',tall);set('--FT',name-tall*.66);
-const k=Math.min(w/1080,h/H);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;
+const k=Math.min(w/1080,h/H);stage.style.zoom=k;stage.style.left=(w/k-1080)/2+'px';stage.style.top=(h/k-H)/2+'px';
 };
 fit();addEventListener('resize',fit);
 let opening=false;
