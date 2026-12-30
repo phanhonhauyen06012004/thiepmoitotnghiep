@@ -125,30 +125,11 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 #stamp{position:absolute;right:70px;bottom:424px;width:196px;height:196px;transform:rotate(-12deg)}
 #paper>#until{margin-top:34px;text-align:center;font-size:38px;line-height:50px;color:#8A5058}
 #backbtn{height:112px;padding:0 40px;border:0;background:none;color:#8E1022;font:500 38px 'BV',sans-serif;text-decoration:underline;text-underline-offset:10px;cursor:pointer}
-/* The letter opens, writes itself, then gets its seal */
-.s5 #more{animation:unfold .9s cubic-bezier(.2,.85,.3,1) .3s backwards}
-@keyframes unfold{from{opacity:0;transform:translateY(-38%) scale(var(--MS,1)) scaleY(.3)}30%{opacity:1}}
-#words{position:relative}#words p{margin:22px 0 0;text-align:left;font-size:44px;line-height:66px;text-wrap:pretty}#words #ls{margin-top:26px;font:58px/70px 'SS',cursive;color:#A81226}
-#words::after{content:"";position:absolute;inset:-6px -24px -14px;background:linear-gradient(rgba(255,251,248,0),#FFFBF8 90px);transform:scaleY(0);transform-origin:0 100%}
-.s5 #words::after{animation:wipe 3.2s linear 1.1s backwards}
-@keyframes wipe{from{transform:scaleY(1.18)}}
-#lh,#sign b{position:relative}#lh{z-index:1}
-#lh::after,#sign b::after{content:"";position:absolute;inset:-14px -20px;background:#FFFBF8;transform:scaleX(0);transform-origin:100% 0}
-#sign b::after{inset:-6px -20px -14px}
-.s5 #lh::after{animation:write 1s ease-out .75s backwards}
-#paper>#sign{opacity:1;transform:none;transition:none}
-.s5 #sign b::after{animation:write 1.1s cubic-bezier(.4,0,.5,1) 4.2s backwards}
-@keyframes write{from{transform:none}}
-.s5 #stamp{animation:stamp .5s cubic-bezier(.5,0,.9,.5) 5.3s backwards}
-@keyframes stamp{from{opacity:0;transform:rotate(14deg) scale(3)}55%{opacity:1}}
-.s5 #paper{animation:thud .35s ease-out calc(5.3s + .48s)}
-@keyframes thud{0%,100%{translate:0 0}25%{translate:0 9px}60%{translate:0 -4px}}
-#paper>#until{opacity:1;transform:none;transition:none}
-.s5 #until,.s5 #left{animation:rise .7s ease-out calc(5.3s + .7s) backwards}
-.again #more,.again #more *,.again #more *::after{animation:none!important}
-.s5.again #more{animation:rise .5s ease-out .2s backwards!important}
+/* The letter: shown whole, with one short fade */
+#words p{margin:22px 0 0;text-align:left;font-size:44px;line-height:66px;text-wrap:pretty}#words #ls{margin-top:26px;font:58px/70px 'SS',cursive;color:#A81226}
+#paper>#sign,#paper>#until{opacity:1;transform:none;transition:none}
 .s4 #more{visibility:visible;opacity:.001;transform:translateY(-50%) scale(var(--MS,1));pointer-events:none;transition:none;will-change:transform,opacity}
-.s4.s5 #more{opacity:1;pointer-events:auto}.s4.again:not(.s5) #more{transition:opacity .35s}
+.s4.s5 #more{opacity:1;pointer-events:auto}.s4.s5 #more{transition:opacity .4s .3s}
 .s4 #card{will-change:transform}
 /* Photos */
 #deck{left:140px;top:var(--DT);width:800px;height:1010px;padding:0;border:0;background:none;color:#7A0B19;visibility:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;transform:translateY(calc(var(--E) + 20px - var(--DT))) scale(.55);transition:transform 1s cubic-bezier(.4,0,.3,1)}
@@ -293,7 +274,7 @@ v.forEach((n,i)=>{const e=left.children[i].firstChild;if(e.textContent!==n)e.tex
 tick();setInterval(tick,1000);
 const more=document.getElementById('more'),turn=on=>{stage.classList.toggle('s5',on);more.inert=!on;document.getElementById('card').inert=on;document.getElementById(on?'backbtn':'go').focus({preventScroll:true})};
 document.getElementById('go').addEventListener('click',()=>{stage.classList.add('read');turn(true)});
-document.getElementById('backbtn').addEventListener('click',()=>{turn(false);setTimeout(()=>stage.classList.add('again'),900)});
+document.getElementById('backbtn').addEventListener('click',()=>{turn(false)});
 // Canon in D (Pachelbel, public domain), arranged for this card. Piano: Salamander Grand Piano by Alexander Holm, CC BY 3.0
 // Music starts with the tap on the seal, since phones block sound before a tap
 const song=document.getElementById('song'),sound=document.getElementById('sound');
