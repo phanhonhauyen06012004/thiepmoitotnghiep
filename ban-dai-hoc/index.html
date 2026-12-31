@@ -131,17 +131,6 @@ button:focus-visible,a:focus-visible{outline:6px solid #FFB9BE;outline-offset:6p
 .s4 #more{visibility:visible;opacity:.001;transform:translateY(-50%) scale(var(--MS,1));pointer-events:none;transition:none;will-change:transform,opacity}
 .s4.s5 #more{opacity:1;pointer-events:auto}.s4.s5 #more{transition:opacity .4s .3s}
 .s4 #card{will-change:transform}
-/* Scratch-off foil over the date (only on pages marked data-cao) */
-#box{position:relative}
-#foil{position:absolute;inset:-5px;border-radius:44px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:opacity .6s}
-#foil canvas{display:block;width:100%;height:100%}
-#foil::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:170px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:translateX(-260px) rotate(14deg);pointer-events:none}
-.s4 #foil::after{animation:shine 2.6s ease-in-out 3.2s infinite}
-@keyframes shine{55%,100%{transform:translateX(1160px) rotate(14deg)}}
-#foil.on::after,.s5 #foil::after{animation:none!important;visibility:hidden}
-#peek{position:absolute;left:50%;bottom:22px;width:300px;height:112px;margin-left:-150px;padding:0;border:0;background:none;color:#7A0B19;font:700 40px 'BV',sans-serif;text-decoration:underline;text-underline-offset:9px;cursor:pointer;transition:opacity .3s}
-#foil.on #peek{opacity:0;pointer-events:none}
-#foil.gone{opacity:0;pointer-events:none}
 /* Photos */
 #deck{left:140px;top:var(--DT);width:800px;height:1010px;padding:0;border:0;background:none;color:#7A0B19;visibility:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;transform:translateY(calc(var(--E) + 20px - var(--DT))) scale(.55);transition:transform 1s cubic-bezier(.4,0,.3,1)}
 .s1 #deck{visibility:visible}
@@ -322,35 +311,6 @@ set('--FH',tall);set('--FT',name-tall*.66);
 const k=Math.min(w/1080,h/H);stage.style.zoom=k;stage.style.left=(w/k-1080)/2+'px';stage.style.top=(h/k-H)/2+'px';
 };
 fit();addEventListener('resize',fit);
-// Scratch the foil to find the date. Two plain taps, or "Xem luôn", also open it
-const scratch=()=>{
-if(!('cao' in document.documentElement.dataset))return;
-const box=$('box'),foil=document.createElement('div'),cv=document.createElement('canvas'),peek=document.createElement('button');
-foil.id='foil';cv.setAttribute('aria-hidden','true');peek.id='peek';peek.type='button';peek.textContent='Xem luôn';foil.append(cv,peek);
-const W=box.offsetWidth,H=box.offsetHeight,c=cv.getContext('2d');cv.width=W;cv.height=H;box.append(foil);
-const g=c.createLinearGradient(0,0,W,H);['#F9E3E0','#DDA0A5','#FBEDEA','#CF8790','#F6D5D2','#D9979E','#FAE6E3'].forEach((k,i)=>g.addColorStop(i/6,k));c.fillStyle=g;c.fillRect(0,0,W,H);
-for(let i=0;i<1500;i++){c.fillStyle=i%3?'rgba(255,255,255,'+Math.random()*.7+')':'rgba(142,16,34,'+Math.random()*.35+')';const r=1+Math.random()*2.6;c.fillRect(Math.random()*W,Math.random()*H,r,r)}
-c.strokeStyle='rgba(142,16,34,.5)';c.lineWidth=4;c.setLineDash([16,12]);c.beginPath();const q=22,R=28;c.moveTo(q+R,q);c.arcTo(W-q,q,W-q,H-q,R);c.arcTo(W-q,H-q,q,H-q,R);c.arcTo(q,H-q,q,q,R);c.arcTo(q,q,W-q,q,R);c.stroke();c.setLineDash([]);
-const family=(document.documentElement.dataset.group==='gia-dinh'),say1=family?'Cả nhà cào để xem ngày nha':'Cào nhẹ để xem ngày nha';
-c.fillStyle='#7A0B19';c.textAlign='center';c.textBaseline='middle';let fs=112;c.font=fs+'px SS';const tw=c.measureText(say1).width;if(tw>W-130){fs*=(W-130)/tw;c.font=fs+'px SS'}c.fillText(say1,W/2,H*.4);
-c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineCap=c.lineJoin='round';c.lineWidth=124;
-const seen=new Set(),nx=14,ny=6;let last=null,moved=0,taps=0;
-const open=()=>{if(foil.classList.contains('gone'))return;foil.classList.add('on','gone');confetti($('card'));setTimeout(()=>foil.remove(),700)};
-// Older Safari reports boxes in the zoomed page's own units, so measure against the stage
-const at=e=>{const s=stage.getBoundingClientRect(),z=s.width/(1080*(+stage.style.zoom||1)),b=cv.getBoundingClientRect();return[(e.clientX-b.left/z)/(b.width/z)*W,(e.clientY-b.top/z)/(b.height/z)*H]};
-const rub=(x,y)=>{c.beginPath();c.moveTo(...(last||[x,y]));c.lineTo(x,y+.1);c.stroke();
-const [a,b]=last||[x,y],n=Math.ceil(Math.hypot(x-a,y-b)/30)||1;
-for(let i=0;i<=n;i++){const px=a+(x-a)*i/n,py=b+(y-b)*i/n;for(let u=0;u<nx;u++)for(let v=0;v<ny;v++)if(Math.hypot((u+.5)*W/nx-px,(v+.5)*H/ny-py)<62)seen.add(u*ny+v)}
-last=[x,y];if(seen.size>nx*ny*.5)open()};
-foil.addEventListener('pointerdown',e=>{last=null;moved=0;const p=at(e);foil.dataset.d='1';if(e.target!==peek){foil.classList.add('on');rub(...p)}else last=p});
-foil.addEventListener('pointermove',e=>{if(!foil.dataset.d)return;for(const k of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const p=at(k);moved+=last?Math.hypot(p[0]-last[0],p[1]-last[1]):0;if(e.target===peek&&moved<24)continue;foil.classList.add('on');rub(...p)}});
-const end=()=>{if(!foil.dataset.d)return;delete foil.dataset.d;last=null;if(moved<24&&++taps>1)open()};
-addEventListener('pointerup',end);addEventListener('pointercancel',end);
-peek.addEventListener('click',()=>{if(moved<24)open();moved=0});
-// The last photo's caption must not give the date away
-deck.lastElementChild.querySelector('.cap').textContent=family?'Đoán xem con hẹn ngày nào nha':'Đoán xem hẹn ngày nào nha';
-};
-document.fonts.load('60px SS','Cào để xem ngày').then(()=>document.fonts.ready).then(()=>setTimeout(scratch,60));
 let opening=false;
 // Nothing on this page scrolls; undo any scroll a browser tries on focus or tap
 addEventListener('scroll',()=>{scrollTo(0,0);for(const e of[document.documentElement,document.body,stage,document.getElementById('card')])e.scrollTop=e.scrollLeft=0},true);document.fonts.ready.then(fit);
